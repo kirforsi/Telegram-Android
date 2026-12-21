@@ -243,9 +243,8 @@ jobs:
               r'\1', new_func)
           # f) if DC1 was already patched with different values, normalise them
           new_func = re.sub(
-              r'datacenter->addAddressAndPort\(ipv4="[^"]*", port=\d+, 0, ""\);',
-              'datacenter->addAddressAndPort(ipv4="%s", port=%s, 0, "");' % (SERVER_IPV4, SERVER_PORT),
-              new_func)
+            r'datacenter->addAddressAndPort\("[^"]+",\s*\d+,\s*0,\s*"[^"]*"\);',
+            ipv4_repl, new_func)
           src = src.replace(func, new_func)
           # verification: nothing unconverted may remain
           active = [l.strip() for l in new_func.split("\n")
